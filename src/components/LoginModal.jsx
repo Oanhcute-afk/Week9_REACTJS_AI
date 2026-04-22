@@ -2,7 +2,7 @@ import React from 'react';
 import { X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const LoginModal = ({ isOpen, onClose, onSwitch }) => {
+const LoginModal = ({ isOpen, onClose, onSwitch, onLoginSuccess }) => {
   if (!isOpen) return null;
 
   return (
@@ -56,7 +56,10 @@ const LoginModal = ({ isOpen, onClose, onSwitch }) => {
                 placeholder="Enter your email"
                 className="w-full px-5 py-4 rounded-xl bg-gray-50 border-none outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-gray-300 transition-all"
               />
-              <button className="btn-primary w-full py-4 rounded-xl text-lg font-bold shadow-lg shadow-primary/20">
+              <button 
+                onClick={() => onLoginSuccess()}
+                className="btn-primary w-full py-4 rounded-xl text-lg font-bold shadow-lg shadow-primary/20"
+              >
                 Continue
               </button>
             </div>
@@ -71,15 +74,24 @@ const LoginModal = ({ isOpen, onClose, onSwitch }) => {
             </p>
 
             <div className="space-y-3">
-               <button className="w-full py-3 flex items-center justify-center gap-3 bg-[#E8F0FF]/50 hover:bg-[#E8F0FF] rounded-xl text-[#4285F4] font-bold text-sm transition-colors border border-transparent">
+               <button 
+                 onClick={() => onLoginSuccess({ name: 'Google User', avatar: '/img/avatar.png' })}
+                 className="w-full py-3 flex items-center justify-center gap-3 bg-[#E8F0FF]/50 hover:bg-[#E8F0FF] rounded-xl text-[#4285F4] font-bold text-sm transition-colors border border-transparent"
+               >
                   <img src="https://www.svgrepo.com/show/475656/google-color.svg" className="w-5 h-5" />
                   Continue with Google
                </button>
-               <button className="w-full py-3 flex items-center justify-center gap-3 bg-[#E8F0FF]/50 hover:bg-[#E8F0FF] rounded-xl text-[#1877F2] font-bold text-sm transition-colors border border-transparent">
+               <button 
+                 onClick={() => onLoginSuccess({ name: 'Facebook User', avatar: '/img/avatar.png' })}
+                 className="w-full py-3 flex items-center justify-center gap-3 bg-[#E8F0FF]/50 hover:bg-[#E8F0FF] rounded-xl text-[#1877F2] font-bold text-sm transition-colors border border-transparent"
+               >
                   <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" className="w-5 h-5" />
                   Continue with Facebook
                </button>
-               <button className="w-full py-3 flex items-center justify-center gap-3 bg-gray-50 hover:bg-gray-100 rounded-xl text-black font-bold text-sm transition-colors border border-transparent">
+               <button 
+                 onClick={() => onLoginSuccess({ name: 'Apple User', avatar: '/img/avatar.png' })}
+                 className="w-full py-3 flex items-center justify-center gap-3 bg-gray-50 hover:bg-gray-100 rounded-xl text-black font-bold text-sm transition-colors border border-transparent"
+               >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M17.062 13.916c-.027 3.327 2.721 4.925 2.85 5.01-.027.086-.442 1.516-1.458 2.997-.88 1.282-1.79 2.553-3.218 2.58-.396.007-.751-.106-1.127-.247-.394-.148-.795-.297-1.284-.297-.489 0-.904.148-1.312.302-.34.128-.679.255-1.047.261-1.378.026-2.435-1.387-3.32-2.662-1.81-2.61-3.193-7.369-1.332-10.59 1.096-1.898 3.053-3.1 5.176-3.13.435-.008.847.113 1.25.228.326.094.65.186.97.186.32 0 .64-.092.966-.186.381-.11.776-.226 1.18-.219 2.016.035 3.842 1.087 4.912 2.651-3.411 1.706-2.864 6.113.252 7.418zM14.659 4.887c-.901 1.091-2.036 1.838-3.364 1.72-.119-1.583.565-3.178 1.503-4.225.961-1.071 2.378-1.837 3.636-1.741.139 1.581-.54 3.12-1.775 4.246z" />
                   </svg>

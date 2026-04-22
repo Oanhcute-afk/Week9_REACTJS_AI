@@ -1,0 +1,17 @@
+Bạn là một developer front-end ReactJS, 
+bạn có task phải làm là code giao diện mình cho cùng 
+với các ảnh cần thiết để thiết kế giao diện hoàn chỉnh, các thao tác nút phải thao tác 
+được như trên hình, khi thao tác nhấn next hết thì chuyển sang pop up create account cho client.
+ Contrainst: chỉ được dùng thư viện tailwind cho project, ReactJS, và JS. phải có hover 
+ các button, các hình ảnh bạn lấy từ folder img trong project mình đã cung cấp
+  background: #D20D52FF; 
+ mã màu cho button như trên ảnh. Chia component cụ thể rõ ràng chi tiết cũng như page cần. 
+ Clean code. 
+ Output cho ra phải giống giao diện được giao trên 90%, chi tiết, cụ thể. 
+ Các thao tác nút trên ảnh đều có thể thao tác được đúng như nghiệp vụ một trang web 
+
+  #F44B87FF; 
+đổi thành màu chủ đạo màu này cho mình
+ tiếp tục với hai giao diện login và sign up khi nhấn login thì modal login pop up ra center màn hình,
+  thêm bên login một dòng chữ nhỏ mờ xám,
+  Don't have account? để chuyển sang giao diện pop up modal sign up

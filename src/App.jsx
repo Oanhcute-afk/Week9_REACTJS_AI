@@ -8,21 +8,25 @@ import DiscoverModal from './components/DiscoverModal';
 import LoginModal from './components/LoginModal';
 import SignupModal from './components/SignupModal';
 import CreateAccountModal from './components/CreateAccountModal';
+import SearchPage from './pages/SearchPage';
+import RecipeBox from './pages/RecipeBox';
+
 
 const AppContent = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [authModal, setAuthModal] = useState('none'); // 'none', 'login', 'signup', 'createAccount'
+  const [user, setUser] = useState(null); // Mock user state
   const location = useLocation();
 
   // Show discovery modal on home page after short delay
   useEffect(() => {
-    if (location.pathname === '/' && authModal === 'none') {
+    if (location.pathname === '/' && authModal === 'none' && !user) {
       const timer = setTimeout(() => {
         setIsModalOpen(true);
       }, 1000);
       return () => clearTimeout(timer);
     }
-  }, [location.pathname, authModal]);
+  }, [location.pathname, authModal, user]);
 
   const handleCloseDiscovery = () => {
     setIsModalOpen(false);
@@ -33,13 +37,24 @@ const AppContent = () => {
     setAuthModal('createAccount');
   };
 
+  const handleLogin = (userData) => {
+    setUser(userData || { name: 'Emma Gonzalez', avatar: '/img/avatar.png' });
+    setAuthModal('none');
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+  };
+
   return (
     <div className="flex flex-col min-h-screen">
-      <Navbar onLogin={() => setAuthModal('login')} />
+      <Navbar user={user} onLogin={() => setAuthModal('login')} onLogout={handleLogout} />
       <main className="flex-grow relative">
         <Routes>
           <Route path="/" element={<Home onSignup={() => setAuthModal('createAccount')} />} />
           <Route path="/recipe" element={<RecipeDetail />} />
+          <Route path="/search" element={<SearchPage />} />
+          <Route path="/recipe-box" element={<RecipeBox />} />
         </Routes>
       </main>
       <Footer />
@@ -54,6 +69,7 @@ const AppContent = () => {
         isOpen={authModal === 'login'} 
         onClose={() => setAuthModal('none')} 
         onSwitch={() => setAuthModal('signup')}
+        onLoginSuccess={handleLogin}
       />
 
       <SignupModal 
